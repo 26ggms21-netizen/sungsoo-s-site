@@ -1,0 +1,1161 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#C0392B;--rose-l:#FDECEA;--rose-m:#E8A09A;--rose-d:#922B21;
+  --gold:#B7860B;--gold-l:#FEF9E7;--gold-m:#F9E79F;--gold-d:#7D6608;
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#9FE1CB;--teal-d:#085041;
+  --purple:#534AB7;--purple-l:#EEEDFE;--purple-m:#AFA9EC;--purple-d:#3C3489;
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-m:#85B7EB;--blue-d:#0C447C;
+  --green:#3B6D11;--green-l:#EAF3DE;--green-m:#C0DD97;--green-d:#27500A;
+  --gray:#5F5E5A;--gray-l:#F1EFE8;--gray-m:#B4B2A9;--gray-d:#444441;
+  --bg:var(--color-background-tertiary,#FAF8F4);
+  --surface:var(--color-background-primary,#FFFFFF);
+  --s2:var(--color-background-secondary,#F3F0EB);
+  --border:var(--color-border-tertiary);
+  --border2:var(--color-border-secondary);
+  --t1:var(--color-text-primary);--t2:var(--color-text-secondary);--t3:var(--color-text-tertiary);
+  --r:var(--border-radius-md,8px);--rl:var(--border-radius-lg,12px);
+}
+body{font-family:var(--font-sans,'Noto Sans KR',system-ui,sans-serif);background:var(--bg);color:var(--t1);font-size:14px;line-height:1.65}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.hdr{background:var(--surface);border-bottom:0.5px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:60}
+.hdr-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;height:50px}
+.hdr-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)}
+.hdr-title{font-size:16px;font-weight:500;flex:1;color:var(--t1)}
+.hdr-sub{font-size:11px;color:var(--t3)}
+.nav{background:var(--surface);border-bottom:0.5px solid var(--border);padding:0 1.5rem;overflow-x:auto}
+.nav-inner{max-width:980px;margin:0 auto;display:flex}
+.nb{padding:10px 14px;font-size:12px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--t3);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:inherit;transition:color .15s}
+.nb:hover{color:var(--t1)}.nb.on{color:var(--rose);border-bottom-color:var(--rose)}
+.main{max-width:980px;margin:0 auto;padding:1.25rem}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem}
+.card-rose{border-left:3px solid var(--rose)}
+.card-gold{border-left:3px solid var(--gold)}
+.card-teal{border-left:3px solid var(--teal)}
+.card-purple{border-left:3px solid var(--purple)}
+.ctitle{font-size:16px;font-weight:500;color:var(--t1);margin-bottom:.35rem}
+.csub{font-size:12px;color:var(--t3);margin-bottom:1rem;line-height:1.6}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;border:0.5px solid}
+.b-rose{background:var(--rose-l);color:var(--rose-d);border-color:var(--rose-m)}
+.b-gold{background:var(--gold-l);color:var(--gold-d);border-color:var(--gold-m)}
+.b-teal{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal-m)}
+.b-purple{background:var(--purple-l);color:var(--purple-d);border-color:var(--purple-m)}
+.b-blue{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue-m)}
+.b-green{background:var(--green-l);color:var(--green-d);border-color:var(--green-m)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.info-box{background:var(--s2);border-radius:var(--r);padding:13px;border:0.5px solid var(--border)}
+.info-box h4{font-size:12px;font-weight:500;margin-bottom:7px}
+.info-box p{font-size:12px;color:var(--t2);line-height:1.7}
+.steps{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+.step-pill{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:500}
+.arr{font-size:12px;color:var(--t3)}
+.flow{display:flex;flex-direction:column}
+.fl-item{display:flex;gap:10px}
+.fl-left{display:flex;flex-direction:column;align-items:center;width:48px;flex-shrink:0;padding-top:2px}
+.fl-yr{font-size:11px;font-weight:500;text-align:center;line-height:1.3;color:var(--rose)}
+.fl-dot{width:10px;height:10px;border-radius:50%;background:var(--rose);margin:5px 0;flex-shrink:0}
+.fl-line{width:1.5px;background:var(--border);flex:1;min-height:16px}
+.fl-body{flex:1;padding-bottom:1.1rem}
+.fl-body h4{font-size:13px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fl-body p{font-size:12px;color:var(--t2);line-height:1.7}
+.exp-btn{font-size:11px;color:var(--rose);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:3px;margin-top:4px;font-family:inherit}
+.exp-btn:hover{text-decoration:underline}
+.detail{background:var(--s2);border-left:2px solid var(--rose-m);padding:9px 12px;font-size:12px;color:var(--t2);line-height:1.7;margin-top:6px;display:none;border-radius:0 var(--r) var(--r) 0}
+.detail.open{display:block}
+.tip-box{background:var(--gold-l);border-radius:var(--r);padding:11px 13px;font-size:12px;color:var(--gold-d);margin-top:.75rem;display:flex;align-items:flex-start;gap:7px}
+.tip-box::before{content:"💡";flex-shrink:0}
+.quote-box{background:var(--s2);border-radius:var(--r);padding:12px 14px;margin-top:.75rem}
+.quote-box p{font-size:12px;color:var(--t2);font-style:italic;line-height:1.7}
+.quote-box cite{font-size:11px;color:var(--t3);display:block;margin-top:4px;font-style:normal}
+table.hist{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+table.hist th{background:var(--rose);color:#fff;padding:8px 10px;text-align:left;font-weight:500;font-size:11px}
+table.hist td{padding:7px 10px;border-bottom:0.5px solid var(--border);color:var(--t2)}
+table.hist tr:last-child td{border-bottom:none}
+table.hist tr:nth-child(even) td{background:var(--s2)}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.ov-box{background:var(--s2);border-radius:var(--r);padding:14px;border:0.5px solid var(--border)}
+.ov-box h4{font-size:12px;font-weight:500;margin-bottom:6px}
+.ov-box ul{font-size:12px;color:var(--t2);padding-left:14px;line-height:1.9}
+.ov-core{background:var(--rose-l);border:0.5px solid var(--rose-m);border-radius:var(--r);padding:14px;margin-bottom:1rem}
+.ov-core p{font-size:13px;font-weight:500;color:var(--rose-d);line-height:1.65}
+.flow-map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:center;margin:1rem 0}
+.fm-box{background:var(--s2);border-radius:var(--r);padding:10px 6px;text-align:center;font-size:11px;font-weight:500;color:var(--t1);border:0.5px solid var(--border);cursor:pointer;transition:background .15s}
+.fm-box:hover{background:var(--rose-l)}
+.fm-box.on{background:var(--rose-l);border-color:var(--rose-m);color:var(--rose-d)}
+.fm-arr{font-size:16px;color:var(--border2);text-align:center}
+.er-header{background:var(--rose);color:#fff;border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.er-header::after{content:"🏯";position:absolute;right:14px;bottom:-4px;font-size:48px;opacity:.18}
+.er-header h3{font-size:17px;font-weight:500;margin-bottom:3px}
+.er-header p{font-size:12px;opacity:.85}
+.er-progress{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:11px;display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+.er-prog-bar{flex:1;height:7px;background:var(--s2);border-radius:99px;overflow:hidden}
+.er-prog-fill{height:100%;background:var(--rose);border-radius:99px;transition:width .4s}
+.er-score{font-size:12px;font-weight:500;color:var(--rose)}
+.er-timer{font-size:20px;font-weight:500;color:#fff;margin:6px 0}
+.er-module{margin-bottom:1.25rem}
+.er-mod-header{display:flex;align-items:center;gap:8px;margin-bottom:.6rem}
+.er-mod-title{font-size:13px;font-weight:500;color:var(--t1)}
+.er-qs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.er-q{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:12px}
+.er-q.solved{border-color:var(--teal);background:var(--teal-l)}
+.er-q-num{font-size:10px;font-weight:500;color:var(--t3);margin-bottom:3px}
+.er-q-text{font-size:11px;color:var(--t1);line-height:1.55;margin-bottom:7px}
+.er-q-ans{font-size:11px;color:var(--teal-d);font-weight:500;display:none}
+.er-q.solved .er-q-ans{display:block}
+.er-opts{display:flex;flex-direction:column;gap:4px}
+.er-opt{padding:5px 8px;border:0.5px solid var(--border);border-radius:6px;font-size:10px;cursor:pointer;background:var(--surface);color:var(--t1);text-align:left;font-family:inherit;transition:background .1s}
+.er-opt:hover:not(:disabled){background:var(--s2)}
+.er-opt.right{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
+.er-opt.wrong{background:var(--rose-l);border-color:var(--rose);color:var(--rose-d)}
+.er-opt.show-right{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
+.er-fame{background:var(--t1);color:#fff;border-radius:var(--rl);padding:1.25rem;text-align:center;display:none;margin-bottom:1rem}
+.er-fame h4{font-size:16px;font-weight:500;margin-bottom:5px}
+.er-fame p{font-size:12px;opacity:.8}
+.form-lbl{font-size:12px;font-weight:500;color:var(--t2);display:block;margin-bottom:4px}
+.form-inp,.form-sel,.form-ta{width:100%;border:0.5px solid var(--border);border-radius:var(--r);padding:8px 11px;font-size:13px;font-family:inherit;color:var(--t1);background:var(--surface);margin-bottom:10px}
+.form-inp:focus,.form-sel:focus,.form-ta:focus{outline:none;border-color:var(--rose)}
+.form-ta{resize:vertical;min-height:90px;line-height:1.7}
+.form-row{display:flex;gap:10px}.form-row>div{flex:1}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--rose);color:#fff;border:none;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:var(--rose-d)}
+.btn-sec{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--surface);color:var(--t2);border:0.5px solid var(--border2);border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-sec:hover{background:var(--s2)}
+.btn-danger{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--surface);color:var(--rose);border:0.5px solid var(--rose-m);border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-danger:hover{background:var(--rose-l)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.stat-box{background:var(--s2);border-radius:var(--r);padding:12px;text-align:center;border:0.5px solid var(--border)}
+.stat-num{font-size:24px;font-weight:500;color:var(--rose)}
+.stat-lbl{font-size:11px;color:var(--t3);margin-top:2px}
+.filter-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.75rem}
+.ftab{padding:4px 11px;font-size:11px;font-weight:500;border:0.5px solid var(--border);border-radius:99px;cursor:pointer;background:var(--surface);color:var(--t3);font-family:inherit}
+.ftab.on{background:var(--rose-l);border-color:var(--rose-m);color:var(--rose-d)}
+.entry-card{background:var(--s2);border-radius:var(--r);padding:11px 13px;margin-bottom:6px;border:0.5px solid var(--border)}
+.entry-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.entry-name{font-size:12px;font-weight:500;color:var(--t1)}
+.entry-time{font-size:11px;color:var(--t3);margin-left:auto}
+.entry-body{font-size:12px;color:var(--t2);line-height:1.7}
+.entry-topic{font-size:11px;color:var(--rose-d);font-weight:500;margin-bottom:3px}
+.empty-msg{font-size:12px;color:var(--t3);padding:10px 0}
+.sec-head{font-size:13px;font-weight:500;color:var(--t1);margin:1.25rem 0 .6rem;padding-bottom:5px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:6px}
+.abt-bar{display:flex;gap:0;border-bottom:0.5px solid var(--border);margin-bottom:1rem;overflow-x:auto}
+.abt{padding:10px 14px;font-size:11px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--t3);border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit}
+.abt.on{color:var(--rose);border-bottom-color:var(--rose)}
+.iv-chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.iv-char{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:11px;cursor:pointer;text-align:center;transition:border-color .15s}
+.iv-char:hover{border-color:var(--rose)}.iv-char.on{border-color:var(--rose);background:var(--rose-l)}
+.iv-char-icon{font-size:26px;margin-bottom:5px}
+.iv-char-name{font-size:11px;font-weight:500;color:var(--t1);margin-bottom:1px}
+.iv-char-role{font-size:10px;color:var(--t3)}
+.iv-box{background:var(--s2);border-radius:var(--r);padding:12px;margin-bottom:.75rem;border:0.5px solid var(--border)}
+.iv-box .speaker{font-size:11px;font-weight:500;color:var(--rose-d);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.iv-box .msg{font-size:12px;color:var(--t1);line-height:1.7}
+.iv-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.iv-chip{padding:5px 11px;border:0.5px solid var(--border);border-radius:99px;font-size:11px;cursor:pointer;background:var(--surface);color:var(--t2);font-family:inherit}
+.iv-chip:hover{background:var(--rose-l);border-color:var(--rose-m);color:var(--rose-d)}
+.iv-history{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.iv-msg-user{background:var(--rose-l);border-radius:11px 11px 3px 11px;padding:7px 11px;font-size:11px;color:var(--rose-d);align-self:flex-end;max-width:80%}
+.iv-msg-char{background:var(--surface);border:0.5px solid var(--border);border-radius:11px 11px 11px 3px;padding:7px 11px;font-size:11px;color:var(--t1);align-self:flex-start;max-width:80%;line-height:1.6}
+.iv-inp{display:flex;gap:7px}
+.iv-inp input{flex:1;border:0.5px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--t1);background:var(--surface)}
+.iv-inp input:focus{outline:none;border-color:var(--rose)}
+.iv-loading{display:none;font-size:11px;color:var(--t3);padding:7px 11px;background:var(--s2);border-radius:11px 11px 11px 3px;align-self:flex-start}
+.iv-loading.show{display:block}
+.db-banner{background:var(--rose);color:#fff;border-radius:var(--r);padding:14px;margin-bottom:.75rem}
+.db-banner h4{font-size:14px;font-weight:500;margin-bottom:3px}
+.db-banner p{font-size:11px;opacity:.85}
+.db-sides{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;margin-bottom:.75rem}
+.db-side{border-radius:var(--r);padding:11px;text-align:center}
+.db-side.pro{background:var(--teal-l);border:0.5px solid var(--teal-m)}
+.db-side.con{background:var(--rose-l);border:0.5px solid var(--rose-m)}
+.db-side h4{font-size:12px;font-weight:500}
+.db-side p{font-size:10px;color:var(--t2);margin-top:2px}
+.db-vs{font-size:16px;font-weight:500;color:var(--t3);text-align:center}
+.db-choose{display:flex;gap:7px;margin-bottom:.75rem;flex-wrap:wrap}
+.db-choose button{flex:1;padding:8px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--border);background:var(--surface);color:var(--t1);font-family:inherit;transition:all .15s;min-width:100px}
+.db-choose button:hover{border-color:var(--rose);color:var(--rose)}
+.db-choose button.chosen{background:var(--rose);border-color:var(--rose);color:#fff}
+.db-chat{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:10px;background:var(--s2);border-radius:var(--r);padding:9px;border:0.5px solid var(--border)}
+.db-msg-user{background:var(--rose);border-radius:11px 11px 3px 11px;padding:7px 11px;font-size:11px;color:#fff;align-self:flex-end;max-width:85%}
+.db-msg-ai{background:var(--surface);border:0.5px solid var(--border);border-radius:11px 11px 11px 3px;padding:7px 11px;font-size:11px;color:var(--t1);align-self:flex-start;max-width:85%;line-height:1.6}
+.db-inp{display:flex;gap:7px}
+.db-inp textarea{flex:1;border:0.5px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:11px;font-family:inherit;color:var(--t1);background:var(--surface);resize:none;height:60px}
+.db-inp textarea:focus{outline:none;border-color:var(--rose)}
+.db-inp button{padding:7px 12px;background:var(--rose);color:#fff;border:none;border-radius:var(--r);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;align-self:flex-end}
+.db-inp button:hover{background:var(--rose-d)}
+.group-proj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:.75rem}
+.gp-box{background:var(--s2);border-radius:var(--r);padding:12px;border:0.5px solid var(--border)}
+.gp-box h4{font-size:12px;font-weight:500;margin-bottom:5px}
+.gp-box p{font-size:11px;color:var(--t2);line-height:1.65}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--color-background-primary,#fff);padding:8px 18px;border-radius:var(--r);font-size:12px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1}
+@media(max-width:600px){.ov-grid,.info-grid,.er-qs,.iv-chars,.db-sides,.stat-grid,.group-proj{grid-template-columns:1fr}.form-row{flex-direction:column}.db-sides{grid-template-columns:1fr}.db-vs{display:none}}
+</style>
+
+<h2 class="sr-only">광종과 성종의 고려 통치 체제 정비 — 중학 역사 인터랙티브 학습</h2>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <span class="hdr-badge">2022 개정 교육과정</span>
+    <div class="hdr-title">광종의 왕권 강화와 성종의 통치 체제 정비</div>
+    <div class="hdr-sub">중학교 역사 · 22차시</div>
+  </div>
+</header>
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nb on" onclick="go('overview')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> 수업 개요</button>
+    <button class="nb" onclick="go('gwangjong')"><i class="ti ti-crown" aria-hidden="true"></i> 광종의 왕권 강화</button>
+    <button class="nb" onclick="go('exam')"><i class="ti ti-certificate" aria-hidden="true"></i> 관리 선발 제도</button>
+    <button class="nb" onclick="go('seongjong')"><i class="ti ti-building-community" aria-hidden="true"></i> 성종의 통치 정비</button>
+    <button class="nb" onclick="go('admin')"><i class="ti ti-sitemap" aria-hidden="true"></i> 중앙·지방 제도</button>
+    <button class="nb" onclick="go('activity')"><i class="ti ti-pencil" aria-hidden="true"></i> 학생 활동</button>
+    <button class="nb" onclick="go('dashboard')"><i class="ti ti-report-analytics" aria-hidden="true"></i> 교사 현황판</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════
+     📋 OVERVIEW
+══════════════════════════════════ -->
+<div id="panel-overview" class="panel on">
+  <div class="card card-rose">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">2022 개정 교육과정 × AI 수업 도구</div>
+    <div class="ctitle">이 수업이 닿는 곳, 그리고 도구</div>
+    <div class="csub">Ⅲ. 고려의 성립과 발전 01. 고려의 건국과 정치 변화 · 비상교육 중학 역사① · 22차시</div>
+    <div class="ov-grid">
+      <div class="ov-box">
+        <h4>📚 교육과정</h4>
+        <div class="badge b-rose" style="margin-bottom:7px">[9역10-01]</div>
+        <ul>
+          <li>광종·성종의 통치 체제 정비 정책 파악</li>
+          <li>왕권 강화와 통치 기구의 정비 설명</li>
+          <li>중앙·지방 제도의 특징 이해</li>
+          <li><strong style="color:var(--rose-d)">지식·이해</strong>: 과거제·음서·2성 6부·5도 양계</li>
+          <li><strong style="color:var(--rose-d)">과정·기능</strong>: 사료 해석, 주장·근거 구성</li>
+          <li><strong style="color:var(--rose-d)">가치·태도</strong>: 공정한 제도와 사회 정의</li>
+        </ul>
+      </div>
+      <div class="ov-box">
+        <h4>🤖 AI 수업 도구</h4>
+        <ul style="list-style:none;padding:0">
+          <li style="margin-bottom:6px"><span class="badge b-rose">인포그래픽</span> 4개 핵심 모듈 학습</li>
+          <li style="margin-bottom:6px"><span class="badge b-gold">방탈출</span> 모듈별 3문제 × 4 = 12문제</li>
+          <li style="margin-bottom:6px"><span class="badge b-purple">AI 인터뷰</span> 광종·성종과 직접 대화</li>
+          <li style="margin-bottom:6px"><span class="badge b-teal">AI 토론</span> 과거제 vs 음서 논쟁</li>
+          <li><span class="badge b-blue">형성평가</span> 교사 현황판 실시간 연동</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ov-core">
+      <div style="font-size:11px;font-weight:500;color:var(--rose-d);margin-bottom:5px">🔑 핵심 아이디어 · IB CORE IDEA</div>
+      <p>안정적이고 공정한 사회를 구축하기 위한 통치 체제의 정비는, 당대의 지배 이념을 바탕으로 <span style="color:var(--rose)">'권력의 집중(강력한 개혁)'</span>과 <span style="color:var(--rose)">'권력의 분립(견제와 균형)'</span> 사이의 역동적인 상호작용을 통해 이루어진다.</p>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <span class="badge b-rose">깊이 있는 학습</span>
+      <span class="badge b-gold">교과 고유의 탐구</span>
+      <span class="badge b-teal">과정 중심 평가</span>
+      <span class="badge b-purple">디지털 소양</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">수업 흐름 한눈에 보기</div>
+    <div class="csub">인포그래픽 학습 → 모듈별 방탈출 → 학생 활동 순서로 진행합니다.</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem">
+      <div style="background:var(--rose-l);border-radius:var(--r);padding:12px;text-align:center;cursor:pointer;border:0.5px solid var(--rose-m)" onclick="go('gwangjong')">
+        <div style="font-size:20px;margin-bottom:4px">👑</div>
+        <div style="font-size:11px;font-weight:500;color:var(--rose-d)">① 광종의 왕권 강화</div>
+        <div style="font-size:10px;color:var(--rose-d);margin-top:2px">인포그래픽 + 방탈출 3문제</div>
+      </div>
+      <div style="background:var(--gold-l);border-radius:var(--r);padding:12px;text-align:center;cursor:pointer;border:0.5px solid var(--gold-m)" onclick="go('exam')">
+        <div style="font-size:20px;margin-bottom:4px">📜</div>
+        <div style="font-size:11px;font-weight:500;color:var(--gold-d)">② 관리 선발 제도</div>
+        <div style="font-size:10px;color:var(--gold-d);margin-top:2px">인포그래픽 + 방탈출 3문제</div>
+      </div>
+      <div style="background:var(--teal-l);border-radius:var(--r);padding:12px;text-align:center;cursor:pointer;border:0.5px solid var(--teal-m)" onclick="go('seongjong')">
+        <div style="font-size:20px;margin-bottom:4px">📖</div>
+        <div style="font-size:11px;font-weight:500;color:var(--teal-d)">③ 성종의 통치 정비</div>
+        <div style="font-size:10px;color:var(--teal-d);margin-top:2px">인포그래픽 + 방탈출 3문제</div>
+      </div>
+      <div style="background:var(--purple-l);border-radius:var(--r);padding:12px;text-align:center;cursor:pointer;border:0.5px solid var(--purple-m)" onclick="go('admin')">
+        <div style="font-size:20px;margin-bottom:4px">🗺️</div>
+        <div style="font-size:11px;font-weight:500;color:var(--purple-d)">④ 중앙·지방 제도</div>
+        <div style="font-size:10px;color:var(--purple-d);margin-top:2px">인포그래픽 + 방탈출 3문제</div>
+      </div>
+    </div>
+    <div style="background:var(--s2);border-radius:var(--r);padding:12px;display:flex;gap:12px;align-items:flex-start;border:0.5px solid var(--border)">
+      <div style="font-size:20px">🏯</div>
+      <div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:3px">학습 순서 안내</div>
+        <div style="font-size:11px;color:var(--t2);line-height:1.7">각 탭의 <strong style="color:var(--t1)">인포그래픽</strong>을 먼저 읽고 → 하단의 <strong style="color:var(--rose)">방탈출 문제</strong>를 풀어야 다음 모듈로 넘어갈 수 있습니다. 4개 모듈 완료 후 학생 활동(AI 인터뷰 / AI 토론 / 글쓰기 / 모둠 탐구)으로 이동하세요.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     👑 MODULE 1: 광종의 왕권 강화
+══════════════════════════════════ -->
+<div id="panel-gwangjong" class="panel">
+  <div class="card card-rose">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">📊 인포그래픽 · 모듈 ①</div>
+    <div class="ctitle">광종의 왕권 강화 정책</div>
+    <div class="csub">태조 사후 불안정한 정치 → 광종의 강력한 개혁으로 왕권 확립</div>
+
+    <div class="tip-box" style="margin-bottom:1rem">태조가 죽은 후 호족 출신 외척과 공신들의 권력 다툼 발생 → 2대 혜종·3대 정종으로 이어지는 불안정한 정치 국면 → 광종의 등장</div>
+
+    <div class="info-grid">
+      <div class="info-box" style="background:var(--rose-l);border-color:var(--rose-m)">
+        <h4 style="color:var(--rose-d)">① 노비안검법 실시</h4>
+        <p>호족들이 불법으로 소유한 노비를 <strong style="color:var(--rose-d)">원래 신분(양인)으로 돌려줌</strong></p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)">호족의 경제·군사 기반 약화</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)">왕권 강화</span>
+        </div>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+        <div class="detail">불법으로 노비가 된 사람을 양인으로 되돌림으로써 호족의 경제적 기반과 사병(군사)을 줄이는 효과를 가져왔다. 이 과정에서 호족들의 강한 반발을 받았다.</div>
+      </div>
+      <div class="info-box" style="background:var(--gold-l);border-color:var(--gold-m)">
+        <h4 style="color:var(--gold-d)">② 과거제 실시</h4>
+        <p><strong style="color:var(--gold-d)">쌍기(중국 귀화인)</strong>의 건의에 따라 유교적 지식과 학문 능력으로 관리 선발</p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--gold-l);color:var(--gold-d);border:0.5px solid var(--gold-m)">능력 중심 관리 선발</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--gold-l);color:var(--gold-d);border:0.5px solid var(--gold-m)">왕에게 충성하는 신하 확보</span>
+        </div>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+        <div class="detail">기존에는 호족 출신이거나 공신의 자손들이 관직을 독점했다. 과거제 도입으로 유교적 소양을 갖춘 새로운 관리를 왕이 직접 선발할 수 있게 되었다.</div>
+      </div>
+      <div class="info-box" style="background:var(--teal-l);border-color:var(--teal-m)">
+        <h4 style="color:var(--teal-d)">③ 공복 제도 정비</h4>
+        <p>관리의 <strong style="color:var(--teal-d)">옷 색깔</strong>을 새롭게 정해 관리 서열을 명확히 확립</p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--teal-l);color:var(--teal-d);border:0.5px solid var(--teal-m)">관료제 질서 확립</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--teal-l);color:var(--teal-d);border:0.5px solid var(--teal-m)">왕의 권위 강화</span>
+        </div>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+        <div class="detail">자색·단색·비색·녹색으로 품계에 따라 옷 색을 구분하여 관리의 위계 질서를 시각적으로 명확하게 했다. 독자적인 연호(광덕, 준풍)도 사용하여 왕의 권위를 높였다.</div>
+      </div>
+      <div class="info-box" style="background:var(--purple-l);border-color:var(--purple-m)">
+        <h4 style="color:var(--purple-d)">④ 호족·공신 숙청</h4>
+        <p>반대하는 <strong style="color:var(--purple-d)">호족과 공신들을 대대적으로 숙청</strong>하여 왕권 강화</p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--purple-l);color:var(--purple-d);border:0.5px solid var(--purple-m)">정치 반대 세력 제거</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--purple-l);color:var(--purple-d);border:0.5px solid var(--purple-m)">강력한 왕권 확립</span>
+        </div>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+        <div class="detail">노비안검법·과거제·공복 정비에 반발하는 호족과 공신들을 대대적으로 숙청하면서 강력한 왕권을 완성했다. 이로써 광종은 고려 왕권 강화의 기틀을 마련한 왕으로 평가된다.</div>
+      </div>
+    </div>
+
+    <table class="hist">
+      <thead><tr><th>정책</th><th>주요 내용</th><th>왕권 강화 효과</th></tr></thead>
+      <tbody>
+        <tr><td><strong>노비안검법</strong></td><td>불법 노비를 양인으로 환원</td><td>호족의 경제·군사 기반 약화</td></tr>
+        <tr><td><strong>과거제</strong></td><td>학문·유교 능력으로 관리 선발</td><td>왕에 충성하는 새 관료층 형성</td></tr>
+        <tr><td><strong>공복 제도</strong></td><td>관리 옷 색으로 서열 구분</td><td>관료제 질서 확립, 왕 권위 상승</td></tr>
+        <tr><td><strong>호족·공신 숙청</strong></td><td>반대 세력 제거</td><td>강력한 왕권 완성</td></tr>
+      </tbody>
+    </table>
+
+    <div class="quote-box" style="margin-top:.75rem">
+      <p>"광종은 노비안검법으로 호족의 세력을 약화시키고, 과거제 시행으로 유능한 인재를 등용하며 왕권을 강화했으며, 공복제로 관료 체제를 정비했다."</p>
+      <cite>— 비상교육 중학 역사① 교과서</cite>
+    </div>
+  </div>
+
+  <!-- 방탈출 모듈 1 -->
+  <div id="er-module-1" class="card" style="border:0.5px solid var(--rose-m)">
+    <div style="background:var(--rose);color:#fff;border-radius:var(--r);padding:12px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px">
+      <i class="ti ti-door-exit" style="font-size:20px" aria-hidden="true"></i>
+      <div><div style="font-size:13px;font-weight:500">방탈출 · 1단계</div><div style="font-size:11px;opacity:.85">광종의 왕권 강화 3문제를 모두 풀어야 다음 단계로!</div></div>
+      <div id="er1-timer" style="margin-left:auto;font-size:18px;font-weight:500">03:00</div>
+    </div>
+    <div id="er1-qs" class="er-qs"></div>
+    <div id="er1-pass" style="display:none;background:var(--teal-l);border:0.5px solid var(--teal-m);border-radius:var(--r);padding:12px;text-align:center;margin-top:.75rem">
+      <div style="font-size:16px;margin-bottom:4px">🎉</div>
+      <div style="font-size:13px;font-weight:500;color:var(--teal-d)">1단계 통과! 다음은 관리 선발 제도를 학습하세요.</div>
+      <button class="btn-primary" style="margin-top:8px" onclick="go('exam')"><i class="ti ti-arrow-right" aria-hidden="true"></i> 모듈 2로 이동</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     📜 MODULE 2: 관리 선발 제도
+══════════════════════════════════ -->
+<div id="panel-exam" class="panel">
+  <div class="card card-gold">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">📊 인포그래픽 · 모듈 ②</div>
+    <div class="ctitle">고려의 관리 선발 제도</div>
+    <div class="csub">과거제와 음서 — 능력과 신분이 공존한 고려의 관리 임용 방식</div>
+
+    <div class="info-grid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="info-box" style="background:var(--gold-l);border-color:var(--gold-m)">
+        <h4 style="color:var(--gold-d)">🏫 고려의 학교</h4>
+        <p><strong style="color:var(--gold-d)">국자감</strong>: 성종 때 개경에 설치된 최고 교육 기관. 유학과 기술학 교육. 고려 말 성균관으로 개칭.</p>
+        <p style="margin-top:6px">지방 → <strong style="color:var(--gold-d)">향교</strong> 설치</p>
+      </div>
+      <div class="info-box" style="background:var(--rose-l);border-color:var(--rose-m);grid-column:span 2">
+        <h4 style="color:var(--rose-d)">📝 과거제 구조</h4>
+        <p><strong style="color:var(--rose-d)">응시 자격</strong>: 법적으로 양인 이상이면 누구나 응시 가능</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px">
+          <div style="background:var(--surface);border-radius:var(--r);padding:8px;text-align:center;border:0.5px solid var(--border)">
+            <div style="font-size:11px;font-weight:500;color:var(--rose-d)">문과</div>
+            <div style="font-size:10px;color:var(--t2);margin-top:3px">문장 능력·유교 경전 이해 시험</div>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r);padding:8px;text-align:center;border:0.5px solid var(--border)">
+            <div style="font-size:11px;font-weight:500;color:var(--gold-d)">잡과</div>
+            <div style="font-size:10px;color:var(--t2);margin-top:3px">기술관 선발 시험</div>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r);padding:8px;text-align:center;border:0.5px solid var(--border)">
+            <div style="font-size:11px;font-weight:500;color:var(--teal-d)">승과</div>
+            <div style="font-size:10px;color:var(--t2);margin-top:3px">승려의 과거 (무과 없음)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 과거 vs 음서 비교 -->
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:1rem">
+      <div style="background:var(--rose-l);border:0.5px solid var(--rose-m);border-radius:var(--r);padding:14px">
+        <div style="font-size:13px;font-weight:500;color:var(--rose-d);margin-bottom:6px">⚖️ 과거제 (능력 중심)</div>
+        <ul style="font-size:12px;color:var(--t2);padding-left:14px;line-height:1.85">
+          <li>양인 이상 누구나 응시</li>
+          <li>학문·유교 능력 평가</li>
+          <li>고려 사회 전체 52% 출신 관리</li>
+          <li>합격 시 출세에 유리</li>
+        </ul>
+      </div>
+      <div style="font-size:14px;font-weight:500;color:var(--t3);text-align:center">VS</div>
+      <div style="background:var(--purple-l);border:0.5px solid var(--purple-m);border-radius:var(--r);padding:14px">
+        <div style="font-size:13px;font-weight:500;color:var(--purple-d);margin-bottom:6px">🏰 음서 (신분 중심)</div>
+        <ul style="font-size:12px;color:var(--t2);padding-left:14px;line-height:1.85">
+          <li>고위 관리 자손만 해당</li>
+          <li>시험 없이 관직 임명</li>
+          <li>음서 혜택 후에도 과거 응시 많음</li>
+          <li>합격이 더 명예롭기 때문</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">고려에서는 음서 혜택을 받은 사람도 다시 과거에 응시하는 경우가 많았다. 과거에 합격하는 것이 출세에 더 유리하고 명예로웠기 때문이다.</div>
+
+    <!-- 막대그래프 시각화 -->
+    <div style="background:var(--s2);border-radius:var(--r);padding:14px;margin-top:.75rem;border:0.5px solid var(--border)">
+      <div style="font-size:12px;font-weight:500;margin-bottom:10px">📊 『고려사』 등장 인물의 관직 임용 경로</div>
+      <div style="display:flex;align-items:flex-end;gap:20px;height:80px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="font-size:11px;font-weight:500;color:var(--rose-d)">340명</div>
+          <div style="width:60px;height:64px;background:var(--rose);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px">
+            <span style="font-size:10px;color:#fff">52%</span>
+          </div>
+          <div style="font-size:10px;color:var(--t3)">과거 합격자</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="font-size:11px;font-weight:500;color:var(--purple-d)">270명</div>
+          <div style="width:60px;height:50px;background:var(--purple);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px">
+            <span style="font-size:10px;color:#fff">42%</span>
+          </div>
+          <div style="font-size:10px;color:var(--t3)">음서 출신자</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="font-size:11px;font-weight:500;color:var(--t3)">40명</div>
+          <div style="width:60px;height:16px;background:var(--gray-m);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px">
+            <span style="font-size:10px;color:#fff">6%</span>
+          </div>
+          <div style="font-size:10px;color:var(--t3)">기타·불분명</div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--t3);margin-top:6px">— 박종기, 『새로 쓴 오백년 고려사』</div>
+    </div>
+  </div>
+
+  <!-- 방탈출 모듈 2 -->
+  <div id="er-module-2" class="card" style="border:0.5px solid var(--gold-m)">
+    <div style="background:var(--gold);color:#fff;border-radius:var(--r);padding:12px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px">
+      <i class="ti ti-door-exit" style="font-size:20px" aria-hidden="true"></i>
+      <div><div style="font-size:13px;font-weight:500">방탈출 · 2단계</div><div style="font-size:11px;opacity:.85">관리 선발 제도 3문제를 풀어 3단계로!</div></div>
+      <div id="er2-timer" style="margin-left:auto;font-size:18px;font-weight:500">03:00</div>
+    </div>
+    <div id="er2-qs" class="er-qs"></div>
+    <div id="er2-pass" style="display:none;background:var(--teal-l);border:0.5px solid var(--teal-m);border-radius:var(--r);padding:12px;text-align:center;margin-top:.75rem">
+      <div style="font-size:16px;margin-bottom:4px">🎉</div>
+      <div style="font-size:13px;font-weight:500;color:var(--teal-d)">2단계 통과! 이제 성종의 통치 정비를 배울 차례입니다.</div>
+      <button class="btn-primary" style="margin-top:8px" onclick="go('seongjong')"><i class="ti ti-arrow-right" aria-hidden="true"></i> 모듈 3으로 이동</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     📖 MODULE 3: 성종의 통치 체제 정비
+══════════════════════════════════ -->
+<div id="panel-seongjong" class="panel">
+  <div class="card card-teal">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">📊 인포그래픽 · 모듈 ③</div>
+    <div class="ctitle">성종의 통치 체제 정비</div>
+    <div class="csub">최승로의 '시무 28조'를 받아들여 유교 이념 기반의 안정적 통치 체제 완성</div>
+
+    <div class="info-grid">
+      <div class="info-box" style="background:var(--teal-l);border-color:var(--teal-m)">
+        <h4 style="color:var(--teal-d)">① 유교 통치 이념 채택</h4>
+        <p>최승로의 건의 <strong style="color:var(--teal-d)">'시무 28조'</strong>를 받아들여 유교를 국가 통치의 근본 이념으로 삼음 → 왕과 신하가 합의하며 견제하는 정치 기구 운영</p>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 시무 28조 내용</button>
+        <div class="detail">
+          <strong>제7조</strong>: 지방에 수령을 파견하소서.<br>
+          <strong>제14조</strong>: 신하를 교만하지 말고 공손하게 대하소서.<br>
+          <strong>제16조</strong>: 승려들의 사원 통제를 금지하소서.<br>
+          <strong>제20조</strong>: 불교를 믿는 것은 자신을 닦는 근본이며, 유교를 행하는 것은 나라를 다스리는 근원입니다.
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--rose-l);border-color:var(--rose-m)">
+        <h4 style="color:var(--rose-d)">② 지방에 지방관 파견</h4>
+        <p>전국 <strong style="color:var(--rose-d)">12목</strong>을 설치하여 지방관 파견 → 중앙 집권 체제 강화</p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)">12목 설치</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)">지방 통제 강화</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--rose-l);color:var(--rose-d);border:0.5px solid var(--rose-m)">호족 세력 약화</span>
+        </div>
+        <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+        <div class="detail">이전까지 지방은 호족들이 자율적으로 통치하던 상태였다. 성종은 전국 12목에 지방관을 파견하여 중앙 정부가 지방을 직접 통제할 수 있는 기반을 마련했다.</div>
+      </div>
+      <div class="info-box" style="background:var(--gold-l);border-color:var(--gold-m)">
+        <h4 style="color:var(--gold-d)">③ 중앙·지방에 학교 설치</h4>
+        <p>중앙에 <strong style="color:var(--gold-d)">국자감</strong>(최고 교육 기관) 설치 / 지방에 <strong style="color:var(--gold-d)">향교</strong> 설치 → 유학 장려</p>
+        <div class="steps">
+          <span class="step-pill" style="background:var(--gold-l);color:var(--gold-d);border:0.5px solid var(--gold-m)">유교 인재 양성</span>
+          <span class="arr">→</span>
+          <span class="step-pill" style="background:var(--gold-l);color:var(--gold-d);border:0.5px solid var(--gold-m)">유교 이념 확산</span>
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--purple-l);border-color:var(--purple-m)">
+        <h4 style="color:var(--purple-d)">④ 성종의 역사적 의의</h4>
+        <p>성종의 통치 체제 정비는 <strong style="color:var(--purple-d)">고려 시대 통치 체제의 기본 바탕</strong>이 됨. 광종의 강력한 개혁(왕권 강화) + 성종의 체계적 정비(제도 안정) = 고려 통치 체제 완성</p>
+      </div>
+    </div>
+
+    <div class="tip-box">성종은 광종의 강력한 왕권을 바탕으로, 왕과 신하가 서로 합의하며 견제하는 유교적 정치 기구를 만들었다. 이것이 고려 중앙 집권 체제 확립의 기반이다.</div>
+  </div>
+
+  <!-- 방탈출 모듈 3 -->
+  <div id="er-module-3" class="card" style="border:0.5px solid var(--teal-m)">
+    <div style="background:var(--teal);color:#fff;border-radius:var(--r);padding:12px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px">
+      <i class="ti ti-door-exit" style="font-size:20px" aria-hidden="true"></i>
+      <div><div style="font-size:13px;font-weight:500">방탈출 · 3단계</div><div style="font-size:11px;opacity:.85">성종의 통치 정비 3문제를 풀어 4단계로!</div></div>
+      <div id="er3-timer" style="margin-left:auto;font-size:18px;font-weight:500">03:00</div>
+    </div>
+    <div id="er3-qs" class="er-qs"></div>
+    <div id="er3-pass" style="display:none;background:var(--teal-l);border:0.5px solid var(--teal-m);border-radius:var(--r);padding:12px;text-align:center;margin-top:.75rem">
+      <div style="font-size:16px;margin-bottom:4px">🎉</div>
+      <div style="font-size:13px;font-weight:500;color:var(--teal-d)">3단계 통과! 마지막으로 중앙·지방 제도를 배워봅시다.</div>
+      <button class="btn-primary" style="margin-top:8px" onclick="go('admin')"><i class="ti ti-arrow-right" aria-hidden="true"></i> 모듈 4로 이동</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     🗺️ MODULE 4: 중앙·지방 제도
+══════════════════════════════════ -->
+<div id="panel-admin" class="panel">
+  <div class="card card-purple">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">📊 인포그래픽 · 모듈 ④</div>
+    <div class="ctitle">고려의 중앙 정치 제도와 지방 제도</div>
+    <div class="csub">유교적 원리를 반영하되, 고려만의 독자 기구를 갖춘 통치 시스템</div>
+
+    <div style="margin-bottom:1rem">
+      <div style="font-size:13px;font-weight:500;margin-bottom:.6rem">🏛️ 고려의 중앙 정치 제도</div>
+      <div class="info-grid">
+        <div class="info-box" style="background:var(--rose-l);border-color:var(--rose-m)">
+          <h4 style="color:var(--rose-d)">① 2성 6부 (당 제도 수용·변형)</h4>
+          <p>당의 3성 6부를 받아들여 고려식으로 변형 운영</p>
+          <ul style="font-size:11px;color:var(--t2);padding-left:12px;margin-top:6px;line-height:1.8">
+            <li><strong>중서문하성</strong>: 최고 관서, 국정 총괄</li>
+            <li><strong>상서성</strong>: 6부를 관할하여 왕의 명령 실행</li>
+            <li><strong>6부</strong>: 이·병·호·형·예·공부</li>
+          </ul>
+        </div>
+        <div class="info-box" style="background:var(--purple-l);border-color:var(--purple-m)">
+          <h4 style="color:var(--purple-d)">② 고려 독자 기구</h4>
+          <p>당의 제도를 받아들인 것이 아닌 <strong style="color:var(--purple-d)">고려만의 기구</strong></p>
+          <ul style="font-size:11px;color:var(--t2);padding-left:12px;margin-top:6px;line-height:1.8">
+            <li><strong>도병마사</strong>: 국방 문제 논의</li>
+            <li><strong>식목도감</strong>: 법 제정, 중요 정책 합의 처리</li>
+            <li>→ 고위 관리가 합의하여 처리</li>
+          </ul>
+          <button class="exp-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+          <div class="detail">도병마사와 식목도감은 고려의 독자적인 기구로, 중요 국가 정책을 고위 관리들이 합의하여 결정하는 기능을 담당했다. 이는 왕과 신하가 함께 국정을 운영하는 유교적 정치 원리를 반영한 것이다.</div>
+        </div>
+        <div class="info-box" style="background:var(--teal-l);border-color:var(--teal-m)">
+          <h4 style="color:var(--teal-d)">③ 어사대 / 중추원</h4>
+          <ul style="font-size:11px;color:var(--t2);padding-left:12px;margin-top:4px;line-height:1.8">
+            <li><strong>어사대</strong>: 관리 감찰</li>
+            <li><strong>중추원</strong>: 군사 기밀 담당</li>
+            <li><strong>삼사</strong>: 화폐·곡식 출납, 회계</li>
+          </ul>
+        </div>
+        <div class="info-box" style="background:var(--gold-l);border-color:var(--gold-m)">
+          <h4 style="color:var(--gold-d)">④ 대간 (견제 기구)</h4>
+          <p>잘못된 정치 비판, 관리의 비리 감찰</p>
+          <p style="margin-top:5px;font-size:11px;color:var(--t2)">= <strong>중서문하성 일부 관리(낭사)</strong> + <strong>어사대 관리</strong> → 합쳐서 대간</p>
+          <div class="tip-box" style="margin-top:7px;font-size:11px">왕의 잘못된 명령도 거부(봉박)할 수 있는 강력한 견제 역할</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <div style="font-size:13px;font-weight:500;margin-bottom:.6rem">🗺️ 고려의 지방 제도</div>
+      <div class="tip-box" style="margin-bottom:.75rem">특징: 중앙 집권 체제를 강화하기 위한 시스템이지만, 지방관이 파견되지 않은 속현이 더 많아 불완전했다.</div>
+      <table class="hist">
+        <thead><tr><th>구분</th><th>이름</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>일반 행정</td><td><strong>5도</strong></td><td>도 밑에 군·현이 있음, 일반 행정 구역</td></tr>
+          <tr><td>군사 행정</td><td><strong>양계</strong></td><td>북계·동계, 국경 지역 방어를 위한 군사 구역</td></tr>
+          <tr><td>수도 주변</td><td><strong>경기</strong></td><td>개경과 그 주변 지역</td></tr>
+          <tr><td>지방관 파견</td><td><strong>주현</strong></td><td>지방관이 파견된 현</td></tr>
+          <tr><td>지방관 미파견</td><td><strong>속현</strong></td><td>향리가 세금 대신 징수 — 속현이 주현보다 훨씬 많음!</td></tr>
+          <tr><td>특수 행정</td><td><strong>향·소·부곡</strong></td><td>세금 부담 크고 많은 차별을 받음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 방탈출 모듈 4 + 최종 -->
+  <div id="er-module-4" class="card" style="border:0.5px solid var(--purple-m)">
+    <div style="background:var(--purple);color:#fff;border-radius:var(--r);padding:12px;margin-bottom:.75rem;display:flex;align-items:center;gap:10px">
+      <i class="ti ti-door-exit" style="font-size:20px" aria-hidden="true"></i>
+      <div><div style="font-size:13px;font-weight:500">방탈출 · 최종 4단계</div><div style="font-size:11px;opacity:.85">중앙·지방 제도 3문제를 모두 풀면 명예의 전당에!</div></div>
+      <div id="er4-timer" style="margin-left:auto;font-size:18px;font-weight:500">03:00</div>
+    </div>
+    <div id="er4-qs" class="er-qs"></div>
+    <div id="er4-pass" style="display:none;background:var(--t1);border-radius:var(--r);padding:1.25rem;text-align:center;margin-top:.75rem">
+      <div style="font-size:32px;margin-bottom:6px">🏆</div>
+      <div style="font-size:16px;font-weight:500;color:#fff;margin-bottom:4px">GORYEO MASTER!</div>
+      <div style="font-size:12px;color:#ccc;margin-bottom:10px">4단계 방탈출 완전 통과! 이제 학생 활동으로 이동하세요.</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+        <span style="font-size:18px">①</span><span style="font-size:18px">②</span><span style="font-size:18px">③</span><span style="font-size:18px">④</span>
+      </div>
+      <button class="btn-primary" style="margin-top:10px" onclick="go('activity')"><i class="ti ti-arrow-right" aria-hidden="true"></i> 학생 활동으로 이동</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     ✍️ ACTIVITY
+══════════════════════════════════ -->
+<div id="panel-activity" class="panel">
+  <div class="abt-bar">
+    <button class="abt on" id="abt-write" onclick="switchAct('write')"><i class="ti ti-pencil" aria-hidden="true"></i> 개인 글쓰기</button>
+    <button class="abt" id="abt-interview" onclick="switchAct('interview')"><i class="ti ti-microphone" aria-hidden="true"></i> AI 인터뷰</button>
+    <button class="abt" id="abt-debate" onclick="switchAct('debate')"><i class="ti ti-scale" aria-hidden="true"></i> AI 토론</button>
+    <button class="abt" id="abt-group" onclick="switchAct('group')"><i class="ti ti-users" aria-hidden="true"></i> 모둠 탐구</button>
+  </div>
+
+  <!-- 개인 글쓰기 -->
+  <div id="act-write" class="card card-rose">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">✏️ 개인 활동 · 글쓰기 (5분 / 100~150자)</div>
+    <div class="ctitle">내 생각을 역사 근거로 표현하기</div>
+    <div class="csub">아래 주제 중 하나를 골라 역사적 사실과 오늘날과의 연계를 담아 100~150자로 작성해 보세요.</div>
+    <div style="background:var(--s2);border-radius:var(--r);padding:12px;margin-bottom:1rem;border:0.5px solid var(--border)">
+      <div style="font-size:11px;font-weight:500;color:var(--t2);margin-bottom:6px">📌 글쓰기 주제 안내</div>
+      <ul style="font-size:12px;color:var(--t2);padding-left:14px;line-height:1.9">
+        <li><strong style="color:var(--rose-d)">주제 ①</strong> 광종의 노비안검법은 오늘날 어떤 제도와 연결되는가? (공정한 사회를 위한 조치)</li>
+        <li><strong style="color:var(--gold-d)">주제 ②</strong> 과거제와 오늘날의 공무원 시험은 어떤 점이 비슷하고 다른가?</li>
+        <li><strong style="color:var(--teal-d)">주제 ③</strong> 성종이 유교를 통치 이념으로 삼은 것처럼, 오늘날 국가 통치의 근본 이념은 무엇이어야 하는가?</li>
+        <li><strong style="color:var(--purple-d)">주제 ④</strong> 고려의 '대간' 제도처럼 권력을 견제하는 오늘날의 기구는 무엇인가?</li>
+      </ul>
+    </div>
+    <div class="form-row">
+      <div><label class="form-lbl">이름</label><input class="form-inp" id="w-name" placeholder="이름 입력" type="text"/></div>
+      <div><label class="form-lbl">선택 주제</label>
+        <select class="form-sel" id="w-topic">
+          <option value="q1">① 노비안검법 → 오늘날 공정한 사회 조치</option>
+          <option value="q2">② 과거제 vs 오늘날 공무원 시험</option>
+          <option value="q3">③ 오늘날 국가 통치의 근본 이념</option>
+          <option value="q4">④ 대간 제도 → 오늘날 권력 견제 기구</option>
+        </select>
+      </div>
+    </div>
+    <label class="form-lbl">나의 생각 <span style="font-size:11px;color:var(--t3)" id="w-cnt">(0자 / 목표 100~150자)</span></label>
+    <textarea class="form-ta" id="w-text" placeholder="역사적 사실 + 오늘날과의 연계를 담아 100~150자로 작성하세요." oninput="updateWCnt()"></textarea>
+    <button class="btn-primary" onclick="submitWrite()"><i class="ti ti-send" aria-hidden="true"></i> 제출하기</button>
+    <div id="w-history" style="margin-top:10px"></div>
+  </div>
+
+  <!-- AI 인터뷰 -->
+  <div id="act-interview" class="card card-rose" style="display:none">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">🎙️ AI 역사인물 인터뷰</div>
+    <div class="ctitle">역사 인물과 직접 대화한다</div>
+    <div class="csub">인물을 선택하고 궁금한 것을 물어보세요. AI가 해당 인물의 입장에서 역사적으로 답합니다.</div>
+    <div class="iv-chars" id="iv-chars">
+      <div class="iv-char on" onclick="selectChar(this,'광종','👑','고려의 제4대 왕, 왕권 강화 개혁가')">
+        <div class="iv-char-icon">👑</div>
+        <div class="iv-char-name">광종</div>
+        <div class="iv-char-role">제4대 왕·왕권 강화</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'성종','📖','유교 통치 이념을 확립한 왕')">
+        <div class="iv-char-icon">📖</div>
+        <div class="iv-char-name">성종</div>
+        <div class="iv-char-role">제6대 왕·통치 체제 정비</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'최승로','✍️','성종에게 시무 28조를 건의한 신하')">
+        <div class="iv-char-icon">✍️</div>
+        <div class="iv-char-name">최승로</div>
+        <div class="iv-char-role">유학자·시무 28조 건의</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'쌍기','🎓','과거제 도입을 건의한 중국 귀화인')">
+        <div class="iv-char-icon">🎓</div>
+        <div class="iv-char-name">쌍기</div>
+        <div class="iv-char-role">중국 귀화인·과거제 건의</div>
+      </div>
+    </div>
+    <div class="iv-box" id="iv-intro-box">
+      <div class="speaker"><span id="iv-char-icon">👑</span><span id="iv-char-name">광종</span></div>
+      <div class="msg" id="iv-intro-msg">나는 고려의 제4대 왕 광종이오. 태조가 돌아가신 후 호족들의 권력 다툼으로 어지러워진 나라를 바로잡기 위해 강력한 개혁을 단행했소. 노비안검법, 과거제, 호족 숙청... 무엇이든 물어보시오!</div>
+    </div>
+    <div class="iv-chips" id="iv-chips">
+      <button class="iv-chip" onclick="askChar('노비안검법을 시행한 이유가 무엇인가요?')">노비안검법 이유는?</button>
+      <button class="iv-chip" onclick="askChar('과거제 도입으로 어떤 변화가 생겼나요?')">과거제의 효과는?</button>
+      <button class="iv-chip" onclick="askChar('호족과 공신을 숙청한 것을 어떻게 생각하나요?')">호족 숙청 소감은?</button>
+      <button class="iv-chip" onclick="askChar('왕권 강화가 백성들에게 어떤 영향을 미쳤나요?')">백성에게 미친 영향은?</button>
+    </div>
+    <div class="iv-history" id="iv-history"></div>
+    <div class="iv-loading" id="iv-loading">답변 작성 중...</div>
+    <div class="iv-inp">
+      <input type="text" id="iv-input" placeholder="인물에게 질문을 입력하세요..." onkeydown="if(event.key==='Enter')sendIv()"/>
+      <button class="btn-primary" style="font-size:12px;padding:7px 12px" onclick="sendIv()"><i class="ti ti-send" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- AI 토론 -->
+  <div id="act-debate" class="card card-rose" style="display:none">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">⚖️ AI 토론 · 과거제 vs 음서</div>
+    <div class="db-banner">
+      <div style="font-size:11px;font-weight:500;opacity:.8;margin-bottom:4px">법정에 선 고려사 ⚖️</div>
+      <h4>과거제는 공정했는가? — AI와 토론하기</h4>
+      <p>AI를 토론 상대로, 내 주장을 던지면 근거가 약한 곳을 짚어 주고 반박한다.</p>
+    </div>
+    <div class="db-sides">
+      <div class="db-side pro"><h4>🛡️ 찬성</h4><p>과거제는 공정한 제도다!</p></div>
+      <div class="db-vs">VS</div>
+      <div class="db-side con"><h4>⚖️ 반대</h4><p>음서로 신분 특권 유지!</p></div>
+    </div>
+    <div class="db-choose" id="db-choose">
+      <button onclick="chooseDbSide('pro',this)">🛡️ 과거제 지지 (공정함 강조)</button>
+      <button onclick="chooseDbSide('con',this)">⚖️ 과거제 비판 (한계 지적)</button>
+      <button onclick="chooseDbSide('mid',this)">🤝 과거제·음서 공존 (균형)</button>
+    </div>
+    <div id="db-hint" style="background:var(--gold-l);border-radius:var(--r);padding:9px 12px;margin-bottom:.75rem;font-size:11px;color:var(--gold-d);display:none">
+      <strong>꼭 넣기</strong> — ① 역사적 근거(과거 합격자 52%, 음서 수혜자 42%, 노비안검법 등) ② 오늘날 사례(공무원 시험, 세습 특권 문제)
+    </div>
+    <div class="db-chat" id="db-chat"></div>
+    <div class="db-inp">
+      <textarea id="db-input" placeholder="내 주장과 근거를 입력하세요..."></textarea>
+      <button onclick="sendDebate()"><i class="ti ti-send" aria-hidden="true"></i> 보내기</button>
+    </div>
+  </div>
+
+  <!-- 모둠 탐구 -->
+  <div id="act-group" class="card card-teal" style="display:none">
+    <div style="font-size:11px;font-weight:500;color:var(--t3);margin-bottom:4px">👥 모둠 협동 탐구 프로젝트</div>
+    <div class="ctitle">'오늘날의 광종·성종 찾기' — 현대 사회와 역사 연결하기</div>
+    <div class="csub">모둠이 협업하여 고려의 통치 개혁과 오늘날 제도의 연관성을 탐구하고 발표 자료를 만들어 보세요.</div>
+
+    <div class="group-proj">
+      <div class="gp-box" style="background:var(--rose-l);border-color:var(--rose-m)">
+        <h4 style="color:var(--rose-d)">A · 광종형 개혁 탐구</h4>
+        <p style="font-size:11px;color:var(--t2)">오늘날 '불공정 특권 철폐'와 관련된 사례(예: 채용 비리, 금수저 논란)를 조사하고, 광종의 노비안검법·과거제와 비교하기</p>
+      </div>
+      <div class="gp-box" style="background:var(--gold-l);border-color:var(--gold-m)">
+        <h4 style="color:var(--gold-d)">B · 공정한 선발 제도 탐구</h4>
+        <p style="font-size:11px;color:var(--t2)">오늘날 공무원 임용 제도·수능을 조사하고, 고려의 과거제(문과·잡과)와 비교 분석하기. 공통점과 차이점 정리</p>
+      </div>
+      <div class="gp-box" style="background:var(--teal-l);border-color:var(--teal-m)">
+        <h4 style="color:var(--teal-d)">C · 권력 견제 시스템 탐구</h4>
+        <p style="font-size:11px;color:var(--t2)">고려의 대간·도병마사·식목도감처럼 오늘날 삼권 분립(국회·법원·감사원 등)이 어떻게 권력을 견제하는지 비교하기</p>
+      </div>
+      <div class="gp-box" style="background:var(--purple-l);border-color:var(--purple-m)">
+        <h4 style="color:var(--purple-d)">D · 지방 행정 불평등 탐구</h4>
+        <p style="font-size:11px;color:var(--t2)">고려 향·소·부곡의 차별과 오늘날 지역 불균형(수도권 집중, 농촌 소멸) 문제를 연결하여 해결책 제안하기</p>
+      </div>
+    </div>
+
+    <div style="background:var(--s2);border-radius:var(--r);padding:12px;margin-bottom:1rem;font-size:12px;color:var(--t2);border:0.5px solid var(--border)">
+      <strong style="color:var(--t1)">발표 구성 (슬라이드 3장)</strong><br>
+      1장: 선택 주제 + 역사 사례 / 2장: 오늘날과의 비교 분석 / 3장: 우리 모둠의 결론 및 제언
+    </div>
+
+    <div class="form-row">
+      <div><label class="form-lbl">이름</label><input class="form-inp" id="g-name" placeholder="이름" type="text"/></div>
+      <div><label class="form-lbl">모둠</label>
+        <select class="form-sel" id="g-group">
+          <option value="1">1모둠</option><option value="2">2모둠</option><option value="3">3모둠</option>
+          <option value="4">4모둠</option><option value="5">5모둠</option><option value="6">6모둠</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div><label class="form-lbl">역할</label>
+        <select class="form-sel" id="g-role">
+          <option value="기록자">📝 기록자 — 탐구 과정 정리</option>
+          <option value="발표자">🎤 발표자 — 발표 내용 초안</option>
+          <option value="분석자">🔍 분석자 — 역사·현대 비교 분석</option>
+          <option value="연결자">🌐 연결자 — 오늘날 사례 조사</option>
+        </select>
+      </div>
+      <div><label class="form-lbl">탐구 주제</label>
+        <select class="form-sel" id="g-topic">
+          <option value="A">A · 광종형 개혁 — 불공정 특권 철폐</option>
+          <option value="B">B · 공정한 선발 제도 — 과거제 vs 공무원 시험</option>
+          <option value="C">C · 권력 견제 시스템 — 대간 vs 삼권 분립</option>
+          <option value="D">D · 지방 행정 불평등 — 향·소·부곡 vs 지역 불균형</option>
+        </select>
+      </div>
+    </div>
+    <label class="form-lbl">탐구 내용 <span style="font-size:11px;color:var(--t3)" id="g-cnt">(0자)</span></label>
+    <textarea class="form-ta" id="g-text" placeholder="역할에 맞게 탐구한 내용을 작성해 보세요." oninput="document.getElementById('g-cnt').textContent='('+this.value.length+'자)'"></textarea>
+    <button class="btn-primary" onclick="submitGroup()"><i class="ti ti-send" aria-hidden="true"></i> 제출하기</button>
+    <div id="g-preview" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     📊 TEACHER DASHBOARD
+══════════════════════════════════ -->
+<div id="panel-dashboard" class="panel">
+  <div class="card" style="border:0.5px solid var(--rose-m)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
+      <i class="ti ti-lock" style="font-size:18px;color:var(--rose)" aria-hidden="true"></i>
+      <span style="font-size:14px;font-weight:500">교사 전용 현황판</span>
+      <span class="badge b-rose" style="margin-left:auto">교사용</span>
+    </div>
+    <div id="t-login">
+      <label class="form-lbl">비밀번호</label>
+      <div style="display:flex;gap:7px;margin-bottom:7px">
+        <input type="password" class="form-inp" id="t-pw" placeholder="비밀번호 입력" style="flex:1;margin-bottom:0" onkeydown="if(event.key==='Enter')tLogin()"/>
+        <button class="btn-primary" onclick="tLogin()">입장</button>
+      </div>
+      <p style="font-size:11px;color:var(--t3)">기본 비밀번호: <code style="background:var(--s2);padding:2px 5px;border-radius:4px">goryeo2025</code></p>
+    </div>
+    <div id="t-dash" style="display:none">
+      <div class="stat-grid" id="t-stats"></div>
+
+      <div class="sec-head"><i class="ti ti-pencil" aria-hidden="true"></i> 개인 글쓰기 제출</div>
+      <div class="filter-tabs" id="wf">
+        <button class="ftab on" onclick="fW('all',this)">전체</button>
+        <button class="ftab" onclick="fW('q1',this)">주제 ①</button>
+        <button class="ftab" onclick="fW('q2',this)">주제 ②</button>
+        <button class="ftab" onclick="fW('q3',this)">주제 ③</button>
+        <button class="ftab" onclick="fW('q4',this)">주제 ④</button>
+      </div>
+      <div id="t-wlist"></div>
+
+      <div class="sec-head"><i class="ti ti-users" aria-hidden="true"></i> 모둠 탐구 제출</div>
+      <div class="filter-tabs" id="gf">
+        <button class="ftab on" onclick="fG('all',this)">전체</button>
+        <button class="ftab" onclick="fG('1',this)">1모둠</button>
+        <button class="ftab" onclick="fG('2',this)">2모둠</button>
+        <button class="ftab" onclick="fG('3',this)">3모둠</button>
+        <button class="ftab" onclick="fG('4',this)">4모둠</button>
+        <button class="ftab" onclick="fG('5',this)">5모둠</button>
+        <button class="ftab" onclick="fG('6',this)">6모둠</button>
+      </div>
+      <div id="t-glist"></div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn-sec" onclick="exportCSV()"><i class="ti ti-download" aria-hidden="true"></i> CSV 내보내기</button>
+        <button class="btn-danger" onclick="clearAll()"><i class="ti ti-trash" aria-hidden="true"></i> 전체 초기화</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const TEACHER_PW='goryeo2025';
+const KEY='goryeo_v1';
+const W_LBL={q1:'① 노비안검법→공정한 사회',q2:'② 과거제 vs 공무원 시험',q3:'③ 오늘날 통치 이념',q4:'④ 대간→권력 견제 기구'};
+const G_LBL={A:'광종형 개혁·불공정 특권 철폐',B:'공정한 선발 제도 비교',C:'권력 견제 시스템 비교',D:'지방 행정 불평등 탐구'};
+let writes=[],groups=[],wFilter='all',gFilter='all';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');writes=d.w||[];groups=d.g||[];}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify({w:writes,g:groups}));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+const PANELS=['overview','gwangjong','exam','seongjong','admin','activity','dashboard'];
+function go(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('on');if(PANELS[i]===name)b.classList.add('on');});
+  document.getElementById('panel-'+name).classList.add('on');
+  if(name==='dashboard'&&document.getElementById('t-dash').style.display==='block')renderDash();
+  if(name==='gwangjong'&&!er1started)initER(1);
+  if(name==='exam'&&!er2started)initER(2);
+  if(name==='seongjong'&&!er3started)initER(3);
+  if(name==='admin'&&!er4started)initER(4);
+}
+
+function toggleD(btn){const d=btn.nextElementSibling;d.classList.toggle('open');btn.innerHTML=d.classList.contains('open')?'<i class="ti ti-chevron-up" aria-hidden="true"></i> 접기':'<i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기';}
+
+function switchAct(name){
+  ['write','interview','debate','group'].forEach(n=>{
+    document.getElementById('act-'+n).style.display=n===name?'block':'none';
+    document.getElementById('abt-'+n).classList.toggle('on',n===name);
+  });
+}
+
+/* ── ESCAPE ROOM DATA ── */
+const ER_DATA={
+  1:[
+    {q:'광종이 호족들이 불법으로 소유한 노비를 양인으로 돌려보낸 법은?',opts:['과거제','노비안검법','공복 제도','12목 설치'],ans:1,ok:'노비안검법으로 호족의 경제·군사 기반을 약화시켜 왕권을 강화했다!'},
+    {q:'광종이 유교적 지식과 학문 능력으로 관리를 선발한 제도는?',opts:['음서','과거제','봉박','대간'],ans:1,ok:'과거제 도입으로 왕에게 충성하는 새로운 관료층이 형성되었다!'},
+    {q:'광종에게 과거제 실시를 건의한 중국 귀화인은?',opts:['최승로','쌍기','왕건','김부식'],ans:1,ok:'쌍기의 건의로 고려에 과거제가 처음 도입되었다!'},
+  ],
+  2:[
+    {q:'고려의 과거제에서 법적으로 응시 가능한 신분은?',opts:['귀족만','양인 이상','천민 포함 모두','노비만'],ans:1,ok:'법적으로 양인 이상이면 누구나 과거에 응시할 수 있었다!'},
+    {q:'고위 관리 자손이 시험 없이 관직을 얻을 수 있었던 제도는?',opts:['과거제','음서','노비안검법','공복 제도'],ans:1,ok:'음서는 5품 이상 고위 관리의 자손에게 과거 없이 관직을 주는 제도다!'},
+    {q:'성종 때 개경에 설치된 고려의 최고 교육 기관은?',opts:['향교','서원','국자감','성균관'],ans:2,ok:'국자감은 성종 때 개경에 설치된 최고 교육 기관으로, 유학과 기술학을 가르쳤다!'},
+  ],
+  3:[
+    {q:'성종이 유교를 통치 이념으로 삼기 위해 받아들인 것은?',opts:['노비안검법','시무 28조','공복 제도','12표법'],ans:1,ok:'최승로의 시무 28조를 받아들여 유교를 국가 통치의 근본 이념으로 삼았다!'},
+    {q:'성종이 지방 통제를 강화하기 위해 설치한 지방 행정 구역은?',opts:['5도','12목','양계','경기'],ans:1,ok:'전국에 12목을 설치하고 지방관을 파견하여 중앙 집권 체제를 강화했다!'},
+    {q:'성종에게 시무 28조를 건의한 유학자는?',opts:['쌍기','최충','최승로','정도전'],ans:2,ok:'최승로가 성종에게 시무 28조를 건의하여 유교 통치 이념의 기틀을 마련했다!'},
+  ],
+  4:[
+    {q:'고려의 최고 관서로 국정을 총괄하는 기관은?',opts:['어사대','중서문하성','도병마사','중추원'],ans:1,ok:'중서문하성은 고려의 최고 관서로 국정을 총괄했다!'},
+    {q:'고려에만 있던 독자 기구로 국방 문제를 논의한 곳은?',opts:['중서문하성','어사대','도병마사','삼사'],ans:2,ok:'도병마사는 고려의 독자 기구로 국방 문제를 고위 관리들이 합의하여 처리했다!'},
+    {q:'고려 지방 제도에서 지방관이 파견되지 않아 향리가 세금을 징수한 곳은?',opts:['주현','5도','양계','속현'],ans:3,ok:'속현은 지방관이 없어 향리가 행정을 담당했다. 속현의 수가 주현보다 훨씬 많아 지방 제도가 불완전했다!'},
+  ]
+};
+
+let er1started=false,er2started=false,er3started=false,er4started=false;
+const erAnswered={1:[false,false,false],2:[false,false,false],3:[false,false,false],4:[false,false,false]};
+const erTimers={1:null,2:null,3:null,4:null};
+const erSecs={1:180,2:180,3:180,4:180};
+
+function initER(mod){
+  if(mod===1)er1started=true;
+  if(mod===2)er2started=true;
+  if(mod===3)er3started=true;
+  if(mod===4)er4started=true;
+  renderER(mod);
+  erTimers[mod]=setInterval(()=>{
+    erSecs[mod]--;
+    const m=String(Math.floor(erSecs[mod]/60)).padStart(2,'0');
+    const s=String(erSecs[mod]%60).padStart(2,'0');
+    const el=document.getElementById('er'+mod+'-timer');
+    if(el)el.textContent=m+':'+s;
+    if(erSecs[mod]<=0){clearInterval(erTimers[mod]);toast(mod+'단계 시간 초과! 인포그래픽을 다시 읽고 시도하세요.');}
+  },1000);
+}
+
+function renderER(mod){
+  const solved=erAnswered[mod].filter(Boolean).length;
+  const grid=document.getElementById('er'+mod+'-qs');
+  if(!grid)return;
+  grid.innerHTML=ER_DATA[mod].map((q,i)=>`
+    <div class="er-q${erAnswered[mod][i]?' solved':''}" id="erq${mod}_${i}">
+      <div class="er-q-num">${mod}단계 · ${i+1}번</div>
+      <div class="er-q-text">${q.q}</div>
+      ${erAnswered[mod][i]
+        ?`<div class="er-q-ans"><i class="ti ti-check" aria-hidden="true"></i> ${q.ok}</div>`
+        :`<div class="er-opts">${q.opts.map((o,j)=>`<button class="er-opt" onclick="ansER(${mod},${i},${j})" id="erq${mod}_${i}_${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div>`}
+    </div>`).join('');
+  if(solved===3){
+    clearInterval(erTimers[mod]);
+    const passEl=document.getElementById('er'+mod+'-pass');
+    if(passEl)passEl.style.display='block';
+  }
+}
+
+function ansER(mod,qi,oi){
+  const q=ER_DATA[mod][qi];
+  const opts=document.querySelectorAll(`#erq${mod}_${qi} .er-opt`);
+  opts.forEach(o=>o.disabled=true);
+  if(oi===q.ans){
+    opts[oi].classList.add('right');
+    erAnswered[mod][qi]=true;
+    toast('정답! '+q.ok.substring(0,20)+'...');
+    setTimeout(()=>renderER(mod),800);
+  } else {
+    opts[oi].classList.add('wrong');
+    if(q.ans<opts.length)opts[q.ans].classList.add('show-right');
+    setTimeout(()=>{opts.forEach(o=>{o.disabled=false;o.classList.remove('right','wrong','show-right');});},1200);
+  }
+}
+
+/* ── AI INTERVIEW ── */
+let ivChar='광종',ivIcon='👑',ivRole='고려의 제4대 왕, 왕권 강화 개혁가',ivHist=[];
+const CHAR_INTROS={
+  '광종':'나는 고려의 제4대 왕 광종이오. 태조가 돌아가신 후 호족들의 권력 다툼으로 어지러워진 나라를 바로잡기 위해 강력한 개혁을 단행했소. 노비안검법, 과거제, 호족 숙청... 무엇이든 물어보시오!',
+  '성종':'나는 고려의 제6대 왕 성종입니다. 최승로의 시무 28조를 받아들여 유교를 통치 이념으로 삼고, 12목 설치와 중앙 정치 기구 정비로 안정된 통치 체제를 만들었습니다. 질문하십시오.',
+  '최승로':'나는 성종께 시무 28조를 건의한 최승로입니다. 불교보다는 유교가 나라를 다스리는 근본이 되어야 한다고 믿었습니다. 왕과 신하가 서로 견제하며 합의하는 정치를 꿈꿨지요.',
+  '쌍기':'나는 중국에서 고려로 귀화한 쌍기요. 광종께 과거제를 건의했습니다. 학문과 능력으로 관리를 선발해야 왕에게 충성하는 인재를 얻을 수 있다고 생각했습니다.'
+};
+const CHAR_CHIPS={
+  '광종':['노비안검법 이유는?','과거제의 효과는?','호족 숙청 소감은?','백성에게 미친 영향은?'],
+  '성종':['시무 28조의 핵심은?','12목 설치 이유는?','유교를 선택한 이유는?','광종과 어떻게 다른가요?'],
+  '최승로':['시무 28조를 쓴 이유는?','불교보다 유교인 이유는?','지방관 파견이 왜 중요한가요?','왕과 신하의 관계는?'],
+  '쌍기':['과거제를 건의한 이유는?','중국의 과거제와 차이는?','고려 사람들의 반응은?','과거제의 한계는?']
+};
+
+function selectChar(el,name,icon,role){
+  document.querySelectorAll('.iv-char').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  ivChar=name;ivIcon=icon;ivRole=role;ivHist=[];
+  document.getElementById('iv-char-icon').textContent=icon;
+  document.getElementById('iv-char-name').textContent=name;
+  document.getElementById('iv-intro-msg').textContent=CHAR_INTROS[name]||'안녕하세요!';
+  document.getElementById('iv-history').innerHTML='';
+  const chips=CHAR_CHIPS[name]||[];
+  document.getElementById('iv-chips').innerHTML=chips.map(c=>`<button class="iv-chip" onclick="askChar('${c}')">${c}</button>`).join('');
+}
+function askChar(q){document.getElementById('iv-input').value=q;sendIv();}
+async function sendIv(){
+  const inp=document.getElementById('iv-input');const q=inp.value.trim();if(!q)return;
+  inp.value='';addIvMsg('user',q);ivHist.push({role:'user',content:q});
+  document.getElementById('iv-loading').classList.add('show');
+  try{
+    const sys=`당신은 ${ivChar}입니다(${ivRole}). 고려 시대를 배우는 중학생이 인터뷰하고 있습니다. 해당 인물의 입장에서 역사적으로 정확하게, 하지만 쉽고 생생하게 1인칭으로 답하세요. 고려의 통치 체제(광종의 왕권 강화: 노비안검법·과거제·공복제도·호족숙청, 성종의 체제 정비: 시무 28조·12목·국자감·2성6부·도병마사·식목도감·대간)에 대한 역사적 사실에 기반하여 답변하세요. 3~5문장 이내로 간결하게.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:sys,messages:ivHist})});
+    const d=await r.json();const ans=d.content.map(c=>c.text||'').join('');
+    ivHist.push({role:'assistant',content:ans});addIvMsg('char',ans);
+  }catch(e){addIvMsg('char','(답변 생성 중 오류. 잠시 후 다시 시도해 주세요.)');}
+  document.getElementById('iv-loading').classList.remove('show');
+}
+function addIvMsg(type,txt){
+  const h=document.getElementById('iv-history');const d=document.createElement('div');
+  d.className=type==='user'?'iv-msg-user':'iv-msg-char';d.textContent=txt;
+  h.appendChild(d);h.scrollTop=h.scrollHeight;
+}
+
+/* ── AI DEBATE ── */
+let dbSide='',dbHist=[];
+function chooseDbSide(s,btn){
+  dbSide=s;dbHist=[];
+  document.querySelectorAll('.db-choose button').forEach(b=>b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  document.getElementById('db-hint').style.display='block';
+  document.getElementById('db-chat').innerHTML='';
+  const intro=s==='pro'?'좋습니다! "과거제는 공정한 제도다"라는 주장으로 토론을 시작해 보세요. 역사적 근거(양인 이상 누구나 응시, 과거 합격자 52%)를 들어 주장하면, 음서 특권 문제를 근거로 반박하겠습니다.'
+    :s==='con'?'좋습니다! "과거제에는 한계가 있다"는 주장으로 시작해 보세요. 음서 제도(42% 비중)와 신분 장벽을 근거로 든다면, 과거제의 의의를 들어 반론하겠습니다.'
+    :'균형 잡힌 시각이군요! "과거제와 음서가 공존한 데는 이유가 있다"는 입장에서 논거를 전개해 보세요.';
+  addDbMsg('ai',intro);dbHist.push({role:'assistant',content:intro});
+}
+async function sendDebate(){
+  const ta=document.getElementById('db-input');const q=ta.value.trim();
+  if(!q){toast('내 주장을 입력해 주세요.');return;}
+  if(!dbSide){toast('먼저 토론 입장을 선택해 주세요.');return;}
+  ta.value='';addDbMsg('user',q);dbHist.push({role:'user',content:q});
+  try{
+    const sideDesc=dbSide==='pro'?'과거제 지지(공정함 강조)':dbSide==='con'?'과거제 비판(한계 지적)':'과거제·음서 공존(균형)';
+    const sys=`당신은 고려 역사 AI 토론 코치입니다. 학생은 "${sideDesc}" 입장입니다. 학생의 주장에서 약한 근거를 짚어주고, 반대 입장에서 반박하세요. 다음 강화할 점도 제안하세요. 중학생 수준에 맞게, 역사적 사실(과거제 합격자 52%, 음서 수혜자 42%, 노비안검법, 쌍기의 건의 등 고려 통치 체제 정비 내용)을 기반으로 답하세요. 4~5문장 이내.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system:sys,messages:dbHist})});
+    const d=await r.json();const ans=d.content.map(c=>c.text||'').join('');
+    dbHist.push({role:'assistant',content:ans});addDbMsg('ai',ans);
+  }catch(e){addDbMsg('ai','(오류 발생. 잠시 후 다시 시도해 주세요.)');}
+}
+function addDbMsg(type,txt){
+  const c=document.getElementById('db-chat');const d=document.createElement('div');
+  d.className=type==='user'?'db-msg-user':'db-msg-ai';d.textContent=txt;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+
+/* ── WRITE ── */
+function updateWCnt(){
+  const v=document.getElementById('w-text').value.length;
+  const el=document.getElementById('w-cnt');
+  const color=v>=100&&v<=150?'var(--teal-d)':v>150?'var(--rose)':'var(--t3)';
+  el.textContent=`(${v}자 / 목표 100~150자)`;el.style.color=color;
+}
+function submitWrite(){
+  const name=document.getElementById('w-name').value.trim();
+  const topic=document.getElementById('w-topic').value;
+  const text=document.getElementById('w-text').value.trim();
+  if(!name){toast('이름을 입력해 주세요.');return;}
+  if(text.length<50){toast('50자 이상 작성해 주세요.');return;}
+  writes.push({name,topic,text,time:new Date().toLocaleString('ko-KR')});
+  save();document.getElementById('w-text').value='';
+  document.getElementById('w-cnt').textContent='(0자 / 목표 100~150자)';
+  toast('제출 완료! 선생님이 확인할 수 있습니다. ✓');renderMyWrites();
+}
+function renderMyWrites(){
+  const name=document.getElementById('w-name').value.trim();
+  const mine=writes.filter(w=>w.name===name);
+  const el=document.getElementById('w-history');
+  if(!mine.length){el.innerHTML='';return;}
+  el.innerHTML=`<div style="font-size:11px;font-weight:500;color:var(--t2);margin-bottom:5px">내 제출 내역 (${mine.length}건)</div>`+
+    mine.map(w=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${w.name}</span><span class="badge b-rose" style="font-size:10px">${W_LBL[w.topic]||w.topic}</span><span class="entry-time">${w.time}</span></div><div class="entry-body">${w.text.substring(0,100)}${w.text.length>100?'…':''}</div></div>`).join('');
+}
+
+/* ── GROUP ── */
+function submitGroup(){
+  const name=document.getElementById('g-name').value.trim();
+  const group=document.getElementById('g-group').value;
+  const role=document.getElementById('g-role').value;
+  const topic=document.getElementById('g-topic').value;
+  const text=document.getElementById('g-text').value.trim();
+  if(!name){toast('이름을 입력해 주세요.');return;}
+  if(!text){toast('탐구 내용을 작성해 주세요.');return;}
+  groups.push({name,group,role,topic,text,time:new Date().toLocaleString('ko-KR')});
+  save();document.getElementById('g-text').value='';
+  document.getElementById('g-cnt').textContent='(0자)';
+  toast(`${group}모둠 제출 완료! ✓`);renderGPreview();
+}
+function renderGPreview(){
+  const gnum=document.getElementById('g-group').value;
+  const el=document.getElementById('g-preview');
+  const entries=groups.filter(g=>g.group===gnum);
+  if(!entries.length){el.innerHTML='';return;}
+  el.innerHTML=`<div style="font-size:11px;font-weight:500;color:var(--t2);margin-bottom:5px">${gnum}모둠 현황 (${entries.length}건)</div>`+
+    entries.map(g=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${g.name}</span><span class="badge b-teal" style="font-size:10px">${g.role}</span><span class="entry-time">${g.time}</span></div><div class="entry-topic">${G_LBL[g.topic]||g.topic}</div><div class="entry-body">${g.text}</div></div>`).join('');
+}
+
+/* ── DASHBOARD ── */
+function tLogin(){
+  if(document.getElementById('t-pw').value===TEACHER_PW){
+    document.getElementById('t-login').style.display='none';
+    document.getElementById('t-dash').style.display='block';renderDash();
+  } else {toast('비밀번호가 올바르지 않습니다.');}
+}
+function renderDash(){
+  const ws=new Set(writes.map(w=>w.name)).size;
+  const gs=new Set(groups.map(g=>g.name)).size;
+  const erTotal=Object.values(erAnswered).flat().filter(Boolean).length;
+  document.getElementById('t-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${writes.length}</div><div class="stat-lbl">개인 글쓰기</div></div>
+    <div class="stat-box"><div class="stat-num">${ws}</div><div class="stat-lbl">참여 학생</div></div>
+    <div class="stat-box"><div class="stat-num">${groups.length}</div><div class="stat-lbl">모둠 탐구</div></div>
+    <div class="stat-box"><div class="stat-num">${gs}</div><div class="stat-lbl">모둠 참여</div></div>`;
+  renderWList();renderGList();
+}
+function fW(f,btn){wFilter=f;document.querySelectorAll('#wf .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderWList();}
+function fG(f,btn){gFilter=f;document.querySelectorAll('#gf .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGList();}
+function renderWList(){
+  const el=document.getElementById('t-wlist');
+  const list=wFilter==='all'?writes:writes.filter(w=>w.topic===wFilter);
+  el.innerHTML=list.length?list.map(w=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${w.name}</span><span class="badge b-rose" style="font-size:10px">${W_LBL[w.topic]||w.topic}</span><span class="entry-time">${w.time}</span></div><div class="entry-body">${w.text}</div></div>`).join(''):'<p class="empty-msg">제출된 내용이 없습니다.</p>';
+}
+function renderGList(){
+  const el=document.getElementById('t-glist');
+  const list=gFilter==='all'?groups:groups.filter(g=>g.group===gFilter);
+  el.innerHTML=list.length?list.map(g=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${g.name} <span style="color:var(--t3)">(${g.group}모둠)</span></span><span class="badge b-teal" style="font-size:10px">${g.role}</span><span class="entry-time">${g.time}</span></div><div class="entry-topic">${G_LBL[g.topic]||g.topic}</div><div class="entry-body">${g.text}</div></div>`).join(''):'<p class="empty-msg">제출된 내용이 없습니다.</p>';
+}
+function exportCSV(){
+  let csv='\uFEFF유형,이름,모둠,역할,주제,내용,시간\n';
+  writes.forEach(w=>{csv+=`개인글쓰기,"${w.name}",,,"${W_LBL[w.topic]}","${w.text.replace(/"/g,'""')}","${w.time}"\n`;});
+  groups.forEach(g=>{csv+=`모둠탐구,"${g.name}","${g.group}모둠","${g.role}","${G_LBL[g.topic]}","${g.text.replace(/"/g,'""')}","${g.time}"\n`;});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:'고려통치체제_제출데이터.csv'});a.click();
+}
+function clearAll(){
+  if(!confirm('모든 제출 데이터를 삭제하시겠습니까?'))return;
+  writes=[];groups=[];save();renderDash();toast('초기화 완료');
+}
+
+load();
+</script>
